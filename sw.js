@@ -1,0 +1,30 @@
+const CACHE_NAME = 'buddy-walks-v2';
+const urlsToCache = [
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './manifest.json',
+  './images/robot.png',
+  './images/robot-walk.png',
+  './images/girl.png',
+  './images/green-robot.png',
+  './images/pink-robot.png',
+  './images/fox-robot.png',
+  './images/knight-robot.png',
+  './images/icon.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(urlsToCache))
+  );
+});
+
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request)
+      .then(response => response || fetch(event.request))
+  );
+});
